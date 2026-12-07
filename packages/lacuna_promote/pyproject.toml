@@ -17,7 +17,7 @@ lacuna_compiler = { workspace = true }
 dev = [
     "pytest>=8.0.0",
     "mypy>=1.11.0",
-    "types-requests>=2.31.0"
+    "types-requests>=2.33.0.20261030"
 ]
 
 [build-system]
