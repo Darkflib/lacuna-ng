@@ -13,7 +13,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
-    "mypy>=1.11.0",
+    "mypy>=2.4.1",
 ]
 
 [project.scripts]
