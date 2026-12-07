@@ -1,13 +1,16 @@
 ---
 version: 2
 updates:
-  # Python dependencies via pip (uv uses pip-compatible format)
-  - package-ecosystem: "pip"
+  # Python dependencies via uv (updates uv.lock; the pip ecosystem does not)
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    # Let new releases age before proposing them (supply-chain hygiene)
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
@@ -28,13 +31,11 @@ updates:
           - "pytest*"
           - "mypy"
           - "ruff"
-          - "black"
       dev-tools:
         patterns:
           - "pytest*"
           - "mypy"
           - "ruff"
-          - "black"
           - "pre-commit"
           - "hypothesis"
 
@@ -45,6 +46,9 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    # Let new releases age before proposing them (supply-chain hygiene)
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -64,6 +68,9 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    # Let new releases age before proposing them (supply-chain hygiene)
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"

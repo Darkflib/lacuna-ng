@@ -259,10 +259,9 @@ mypy packages/lacuna_schema/src/lacuna_schema --strict
 ### Format code
 
 ```bash
-# Format with ruff and black
+# Lint and format with ruff
 ruff check --fix packages/lacuna_schema/
 ruff format packages/lacuna_schema/
-black packages/lacuna_schema/
 ```
 
 ## Error Messages

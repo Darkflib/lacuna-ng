@@ -609,7 +609,7 @@ See [SECURITY.md](SECURITY.md) for detailed reporting instructions and supported
 
 ## License
 
-MIT or Apache 2.0 (to be determined)
+MIT. See [LICENSE](LICENSE).
 
 ## Additional Resources
 

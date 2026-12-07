@@ -14,7 +14,7 @@ This document tells agents exactly what to build, how to test it, and when a tas
 ## Tech & conventions
 
 * **Python**: 3.13 (3.12 OK). Dependency manager: **uv**.
-* **Typing & style**: `mypy --strict`, `ruff`, `black`.
+* **Typing & style**: `mypy --strict`, `ruff` (lint and format).
 * **Data modelling**: **Pydantic v2**.
 * **CLI**: **Typer** or stdlib `argparse` (already used in samples).
 * **Testing**: `pytest`, coverage goal ≥ 85%.
@@ -284,7 +284,7 @@ uv run lacuna-compiler examples/domainlist.yaml --out-dir ./vol/config
 
 **Gates**
 
-1. `ruff`, `black --check`, `mypy --strict`, `pytest -q`.
+1. `ruff check`, `ruff format --check`, `mypy --strict`, `pytest -q`.
 2. `lacuna_schema.check` on examples and real domain list.
 3. `lacuna-compiler --validate-only` to produce JSON artifact.
 4. *(Optional)* Spin up Caddy and probe a handful of URLs.
@@ -313,7 +313,7 @@ uv run lacuna-compiler examples/domainlist.yaml --out-dir ./vol/config
 
 ## PR checklist (agents must enforce)
 
-* [ ] Code formatted (`ruff`, `black`), typed (`mypy --strict`), tested (`pytest`).
+* [ ] Code formatted (`ruff format`), typed (`mypy --strict`), tested (`pytest`).
 * [ ] New/changed YAML passes `lacuna_schema.check`.
 * [ ] Compiler golden JSON updated intentionally (review diff carefully).
 * [ ] Integration probe(s) added/updated for new rules.
@@ -397,7 +397,7 @@ def compile_and_promote(yaml_path: Path, opts: PromoteOptions) -> Path: ...
 
 ```makefile
 .PHONY: fmt lint test compile promote run
-fmt: ; uv run ruff check --fix . && uv run ruff format . && uv run black .
+fmt: ; uv run ruff check --fix . && uv run ruff format .
 lint: ; uv run mypy .
 test: ; uv run pytest -q
 compile: ; uv run lacuna-compiler examples/domainlist.yaml --out-dir ./vol/config --validate-only

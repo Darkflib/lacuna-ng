@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CONTRIBUTING.md for development workflow
   - SECURITY.md for security policy
 
+### Removed
+- `black` dev dependency and `[tool.black]` config; formatting is `ruff format` only, as CI already enforced
+
 ### Security
 - Scheme allowlist prevents injection attacks
 - No templating in redirect targets

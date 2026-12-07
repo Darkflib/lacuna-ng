@@ -21,7 +21,7 @@ Lacuna v2 is a **KISS (Keep It Simple, Stupid) redirection service** powered by 
 - **CLI Framework**: Typer or stdlib argparse
 - **Testing**: pytest with ≥85% coverage goal
 - **Type Checking**: mypy --strict (100% compliance required)
-- **Formatting**: ruff and black
+- **Formatting**: ruff format
 - **Linting**: ruff
 - **Edge Server**: Caddy v2.8.x with JSON config
 - **Containers**: Docker/Podman with multi-arch images
@@ -62,8 +62,8 @@ def load_config(path: Path, validate: bool = True) -> Config:
 ```
 
 ### Code Formatting
-- **Line length**: 100 characters (black) or 120 (ruff) - follow existing patterns
-- Run `make fmt` before committing (runs ruff format + black)
+- **Line length**: 120 characters (ruff)
+- Run `make fmt` before committing (runs ruff check --fix + ruff format)
 - Follow PEP 8 style guide
 - No unused imports or variables
 
@@ -180,7 +180,6 @@ make compile && make run
 ### Pre-commit Hooks
 Pre-commit hooks run automatically on commit:
 - ruff (linting and formatting)
-- black (code formatting)
 - mypy (type checking)
 - yamllint (YAML validation)
 - Standard checks (trailing whitespace, EOF, merge conflicts)
@@ -359,7 +358,6 @@ pytest tests/integration/ -v
 - mypy: ≥1.8.0
 - pytest: ≥8.0.0
 - ruff: ≥0.2.0
-- black: ≥24.0.0
 
 ---
 
