@@ -24,7 +24,6 @@ dev = [
     "pytest-cov>=4.1.0",
     "mypy>=1.8.0",
     "ruff>=0.2.0",
-    "black>=24.0.0",
     "pre-commit>=3.6.0",
     "types-pyyaml",
     "pydantic",
@@ -49,10 +48,6 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
-
-[tool.black]
-line-length = 100
-target-version = ["py312"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages/*/tests", "tools/*/tests", "tests/integration"]

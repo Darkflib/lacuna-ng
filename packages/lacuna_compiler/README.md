@@ -519,7 +519,7 @@ packages/lacuna_compiler/
 
 1. Ensure all tests pass: `pytest packages/lacuna_compiler/tests/`
 2. Ensure type checks pass: `mypy packages/lacuna_compiler/src/`
-3. Format code: `ruff format . && black .`
+3. Format code: `ruff format .`
 4. Update golden files if Caddy JSON structure changes intentionally
 
 ## See Also

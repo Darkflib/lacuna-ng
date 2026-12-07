@@ -11,7 +11,7 @@ Lacuna v2 is a KISS (Keep It Simple, Stupid) redirection service that uses **Cad
 - **Python**: 3.13 (3.12 compatible)
 - **Dependency Manager**: uv (with workspace support)
 - **Type Checking**: mypy --strict
-- **Linting/Formatting**: ruff, black
+- **Linting/Formatting**: ruff
 - **Data Modeling**: Pydantic v2
 - **CLI Framework**: Typer or argparse
 - **Testing**: pytest (target coverage ≥85%)
@@ -142,7 +142,6 @@ dev-dependencies = [
     "pytest-cov>=4.1.0",
     "mypy>=1.11.0",
     "ruff>=0.7.0",
-    "black>=24.0.0",
     "hypothesis>=6.0.0",
     "pre-commit>=3.0.0"
 ]
@@ -154,10 +153,6 @@ python_version = "3.12"
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-
-[tool.black]
-line-length = 100
-target-version = ["py312"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages/*/tests", "tools/*/tests"]
@@ -301,7 +296,7 @@ graph TD
 **Purpose**: Quality gates, testing, image building
 
 **Key Deliverables**:
-- `.pre-commit-config.yaml`: ruff, black, mypy, yamllint
+- `.pre-commit-config.yaml`: ruff, mypy, yamllint
 - `.github/workflows/ci.yaml`: test → lint → validate → build → push
 - Multi-arch image builds: amd64 + arm64
 - GHCR publishing on main branch
@@ -409,7 +404,6 @@ These can be developed **simultaneously** by different agents:
 1. Create root `pyproject.toml` with uv workspace
 2. Create `.pre-commit-config.yaml`:
    - ruff (check + format)
-   - black
    - mypy
    - yamllint
 3. Create `.gitignore`:
@@ -419,7 +413,7 @@ These can be developed **simultaneously** by different agents:
    - `.coverage`, `htmlcov/`
    - `*.egg-info/`, `dist/`, `build/`
 4. Create `Makefile` with targets:
-   - `fmt`: Run ruff + black
+   - `fmt`: Run ruff check --fix + ruff format
    - `lint`: Run mypy
    - `test`: Run pytest
    - `compile`: Run lacuna-compiler --validate-only
@@ -512,7 +506,7 @@ These can be developed **simultaneously** by different agents:
 1. Create `.github/workflows/ci.yaml`:
    - Job `test`:
      - Install uv, sync deps
-     - Run ruff, black --check, mypy
+     - Run ruff check, ruff format --check, mypy
      - Run pytest with coverage
      - Validate example configs
    - Job `docker`:

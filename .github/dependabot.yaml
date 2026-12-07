@@ -31,13 +31,11 @@ updates:
           - "pytest*"
           - "mypy"
           - "ruff"
-          - "black"
       dev-tools:
         patterns:
           - "pytest*"
           - "mypy"
           - "ruff"
-          - "black"
           - "pre-commit"
           - "hypothesis"
 
